@@ -59,5 +59,6 @@ test('the reply style is added to the system prompt', async ($, on) => {
   // Lite: well under pi-emphasis's ~2,500-token rules (about 4 characters a token).
   expect(ours?.text.length ?? 0).toBeLessThan(2600)
   expect(ours?.text).not.toContain('Label every reply')
+  expect(ours?.text).toContain('first line and last line')
   expect(sections[0]?.id).toBe('intro')
 })

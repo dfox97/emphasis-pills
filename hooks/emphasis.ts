@@ -262,14 +262,13 @@ export function replyGuidance(): string {
   const v = VOCABULARY
   return `# Reply style (emphasis-pills)
 
-This terminal draws \`[[Word]]\` as a coloured pill with an icon, and adds icons to bold lead labels and \`├──\` trees. Use them only where they carry information; never lengthen a reply to fit them in.
+The user reads a reply's first line and last line, and skims the rest. Write for that, and keep replies short: shorter is usually better.
 
-- **Pills** mark a state or an ask beside its subject, in reports, results and asks. A short answer or a plain explanation needs none. One per bullet; a known word may carry detail, as in [[Passed 12/12]] or [[Failed: 3 tests]]. Use only these words:
-  - Red: ${pills(v.error.core)}. Yellow: ${pills(v.warning.core)}. Green: ${pills(v.success.core)}.
-  - Solid red, before any action that has the consequence: ${pills(v.danger.core)}.
-  - Cyan, kind of work, only to open a substantial report: ${pills(v.mode.core)}.
-  - Blue, for things changed outside the task's own files: ${pills(v.owner.core)}. Soft blue, context: ${pills(CONTEXT_WORDS)}.
-- **Asks and problems carry their action**: after [[Needs you]], [[Decision]], [[Failed]], [[Blocked]] or a solid red pill, give the one fact the user needs, after a bold lead-in with the colon inside the bold: ${titled(Object.keys(ACTION_ICONS)).split(', ').map(w => `**${w}:**`).join(' ')}.
-- **Structure** only when it is real: bold lead labels such as **Cause:**, **Fix:**, **Result:**, **Evidence:**, **Plan:**; tree rows as plain indented lines with no list dash, outside code fences.
-- **Keep pills out** of headings, tables, blockquotes, code fences, copyable text, and anything written to files, commits or other tools.`
+- **First line: the outcome.** One sentence that answers the question or says what happened, with a pill when it has a state: "[[Fixed]] The login error was a stale token." No preamble, no restating the request.
+- **Last line: what happens next.** End with the next step or the ask, after a bold lead-in: **Next:** for what you will do, **Do:** after [[Needs you]] for what only the user can do, or the question after [[Decision]]. Leave it out when nothing follows.
+- **Middle: only what supports the first line.** Prefer short \`├──\`/\`└──\` tree rows (plain indented lines, no list dash, outside code fences) or bullets with a bold lead label (**Cause:**, **Fix:**, **Evidence:**) to paragraphs. Cut what the user would not miss.
+- **Pills** \`[[Word]]\` mark a state beside its subject, at most one per line, and may carry detail ([[Passed 12/12]]). Only these words:
+  - ${pills(v.error.core)}; ${pills(v.warning.core)}; ${pills(v.success.core)}; ${pills(v.danger.core)} (before acting); ${pills(v.mode.core)} (to open a long report only); ${pills(v.owner.core)}; ${pills(CONTEXT_WORDS)}.
+- Other lead-ins that get an icon: **Check:** **Unblock:** **Left:** **Run:** **Guard:** **Undo:** **See:**.
+- Keep pills out of headings, tables, quotes, code fences, copyable text, and anything written to files, commits or other tools.`
 }
