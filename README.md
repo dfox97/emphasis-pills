@@ -11,6 +11,7 @@ Coloured status pills, label icons and a consistent reply shape for Claude Code,
   work, blue ownership, soft blue context), Nerd Font icons on pills and labels, coloured ✓ ✗ →, and
   dim tree lines. Everything else (headings, tables, code fences, plain paragraphs) still goes through
   Claude Code's own markdown renderer.
+<img width="1146" height="661" alt="image" src="https://github.com/user-attachments/assets/48b30f8f-481e-4a8f-9e50-0b7ac7c37ef9" />
 
 ## Install
 
