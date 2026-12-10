@@ -1,0 +1,5 @@
+{
+  "name": "emphasis-pills",
+  "owner": { "name": "dfox97" },
+  "plugins": [{ "name": "emphasis-pills", "source": "./" }]
+}
