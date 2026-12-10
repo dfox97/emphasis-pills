@@ -56,5 +56,8 @@ test('the reply style is added to the system prompt', async ($, on) => {
   const ours = sections.find(s => s.id === 'emphasis-pills:reply-style')
   expect(ours?.text).toContain('[[Needs you]]')
   expect(ours?.scope).toBe('session')
+  // Lite: well under pi-emphasis's ~2,500-token rules (about 4 characters a token).
+  expect(ours?.text.length ?? 0).toBeLessThan(2600)
+  expect(ours?.text).not.toContain('Label every reply')
   expect(sections[0]?.id).toBe('intro')
 })

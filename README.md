@@ -5,7 +5,9 @@ Coloured status pills, label icons and a consistent reply shape for Claude Code,
 
 - **Prompt:** a `prompt.compose` hook adds a "Reply style" section to the system prompt, so Claude
   writes `[[Word]]` pills (`[[Passed 11/11]]`, `[[Needs you]]`, `[[Implement]]`), bold lead labels
-  (`**Cause:**`, `**Next:**`) and `├──` trees without being asked.
+  (`**Cause:**`, `**Next:**`) and `├──` trees where they carry information. The rules are kept lite
+  (about 500 tokens, cached after the first call) and ask for pills only in reports, results and asks,
+  so short answers stay short. The drawing runs locally and costs no tokens.
 - **Drawing:** a `ui.render` hook on `AssistantMessage` draws those lines itself: rounded pills
   coloured by tone (red failures, yellow asks, green settled, solid red consequences, cyan kind of
   work, blue ownership, soft blue context), Nerd Font icons on pills and labels, coloured ✓ ✗ →, and
