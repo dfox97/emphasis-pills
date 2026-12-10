@@ -60,5 +60,6 @@ test('the reply style is added to the system prompt', async ($, on) => {
   expect(ours?.text.length ?? 0).toBeLessThan(2600)
   expect(ours?.text).not.toContain('Label every reply')
   expect(ours?.text).toContain('first line and last line')
+  expect(ours?.text).toContain('**Checked** [[Passed]]')
   expect(sections[0]?.id).toBe('intro')
 })

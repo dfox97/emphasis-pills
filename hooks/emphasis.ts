@@ -255,7 +255,6 @@ export function parseBlocks(text: string): Block[] | null {
 
 // ---------- the reply style the model is taught ----------
 
-const titled = (keys: string[]) => keys.map(k => k.charAt(0).toUpperCase() + k.slice(1)).join(', ')
 const pills = (words: string[]) => words.map(w => `[[${w}]]`).join(', ')
 
 export function replyGuidance(): string {
@@ -265,10 +264,14 @@ export function replyGuidance(): string {
 The user reads a reply's first line and last line, and skims the rest. Write for that, and keep replies short: shorter is usually better.
 
 - **First line: the outcome.** One sentence that answers the question or says what happened, with a pill when it has a state: "[[Fixed]] The login error was a stale token." No preamble, no restating the request.
-- **Last line: what happens next.** End with the next step or the ask, after a bold lead-in: **Next:** for what you will do, **Do:** after [[Needs you]] for what only the user can do, or the question after [[Decision]]. Leave it out when nothing follows.
+- **Work replies end with a closing block instead.** When you yourself changed something or ran checks, the block carries the outcome, so do not open with a summary line too: put any needed detail first, then these lines, one each, in this order, leaving out any with nothing to say:
+  - \`**Fix** [[Implement]]\` what changed, in one sentence (or **Result**, **Finding** or **Cause** with the kind of work that fits).
+  - \`**Checked** [[Passed]]\` what you verified, or [[Unverified]] or [[Failed]] with what you could not.
+  - \`**Next** [[Needs you]] **Do:**\` what only the user can do, or \`**Next**\` what you will do, or a question after [[Decision]].
+  In a short work reply the block is the whole reply. Other replies end with a **Next:** line only when something follows.
 - **Middle: only what supports the first line.** Prefer short \`├──\`/\`└──\` tree rows (plain indented lines, no list dash, outside code fences) or bullets with a bold lead label (**Cause:**, **Fix:**, **Evidence:**) to paragraphs. Cut what the user would not miss.
 - **Pills** \`[[Word]]\` mark a state beside its subject, at most one per line, and may carry detail ([[Passed 12/12]]). Only these words:
-  - ${pills(v.error.core)}; ${pills(v.warning.core)}; ${pills(v.success.core)}; ${pills(v.danger.core)} (before acting); ${pills(v.mode.core)} (to open a long report only); ${pills(v.owner.core)}; ${pills(CONTEXT_WORDS)}.
+  - ${pills(v.error.core)}; ${pills(v.warning.core)}; ${pills(v.success.core)}; ${pills(v.danger.core)} (before acting); ${pills(v.mode.core)} (in the closing block only); ${pills(v.owner.core)}; ${pills(CONTEXT_WORDS)}.
 - Other lead-ins that get an icon: **Check:** **Unblock:** **Left:** **Run:** **Guard:** **Undo:** **See:**.
 - Keep pills out of headings, tables, quotes, code fences, copyable text, and anything written to files, commits or other tools.`
 }
